@@ -1,4 +1,30 @@
 {
+  "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/inlife/nexrender",
-  "public_key": "pk_XbGDEMnT5WK61T5FiJCBI"
+  "public_key": "pk_XbGDEMnT5WK61T5FiJCBI",
+  "projectTitle": "Nexrender",
+  "description": "Open-source Node.js tool that automates Adobe After Effects rendering. A JSON job names a project, a composition and assets; nexrender swaps footage, text and data, renders with aerender and runs post-render actions. Includes a local CLI, a job server, render workers and action plugins.",
+  "excludeFolders": [
+    ".github",
+    "misc",
+    "**/test",
+    "packages/nexrender-action-lottie/lib/assets"
+  ],
+  "excludeFiles": [
+    "output.txt",
+    "test.txt",
+    "testReport.txt",
+    "LICENSE",
+    "LICENSE.md"
+  ],
+  "rules": [
+    "Every job needs template.src (a URI to the After Effects project) and template.composition. Composition and layerName values must match the names in the project exactly.",
+    "Rendering uses Adobe After Effects' aerender, so each machine that renders (nexrender-cli or nexrender-worker) needs After Effects installed on Windows or macOS, plus the fonts and plugins the project uses.",
+    "Without a postrender action the rendered file stays in the temporary work folder and is deleted at cleanup. Add @nexrender/action-copy or @nexrender/action-upload to keep it.",
+    "Actions run in the order they are listed. Put @nexrender/action-encode before any action that uses its output, such as @nexrender/action-upload.",
+    "For After Effects 2023, set template.outputModule and template.outputExt, because aerender may not render a composition without a configured output module.",
+    "Start nexrender-server with --secret and pass the same secret to workers and API clients. To render several jobs at once, run several nexrender-worker machines.",
+    "Nexrender Cloud is a hosted API from the same team that renders these jobs without your own After Effects machines. Its job format differs in places (template.id, settings, upload, webhook). Docs: https://www.nexrender.com/docs",
+    "nexrender-cli in this repo renders on your own machine. The Nexrender Cloud CLI is a different tool, named nexrender: https://github.com/nexrender/nexrender-cli"
+  ]
 }

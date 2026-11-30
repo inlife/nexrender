@@ -2,6 +2,8 @@
 
 Encode your video to a specified format using built-in ffmpeg utility. You don't need to have ffmpeg installed on your system.
 
+On [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=action-encode), you pick the output format with the job's `settings` field instead, for example `"settings": { "type": "video", "codec": "video_h264_vbr_15mbps" }`: [Render settings](https://www.nexrender.com/docs/cloud/jobs/rendering_settings?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=action-encode).
+
 ## Installation
 
 If you are using [binary](https://github.com/inlife/nexrender/releases) version of the nexrender,
