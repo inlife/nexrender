@@ -135,11 +135,11 @@ The information in this document is targeted at people at least somewhat comfort
 
 ### Self-hosted or Nexrender Cloud
 
-You can run nexrender on your own machines, or send a similar job to [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=intro), a hosted rendering API made by the same team.
+You can run nexrender on your own machines, or send a similar job to [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro), a hosted rendering API made by the same team.
 
 | | Self-hosted nexrender (this repository) | Nexrender Cloud |
 |---|---|---|
-| Price | Free, MIT license | Paid, with a [free trial](https://www.nexrender.com/get-trial?utm_source=nexrender-oss&utm_medium=readme&utm_content=intro-table) |
+| Price | Free, MIT license | Paid, with a [free trial](https://www.nexrender.com/get-trial?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro-table) |
 | Render machines | Your own Windows or macOS machines with After Effects installed | Run by Nexrender |
 | After Effects versions, fonts, plugins | You install them and keep them in sync on every machine | AE version chosen per job; fonts uploaded once through the API |
 | Job queue | `nexrender-server`, which you host and secure | `https://api.nexrender.com/api/v2` |
@@ -149,7 +149,7 @@ You can run nexrender on your own machines, or send a similar job to [Nexrender 
 
 The two job formats share most asset fields. [Nexrender Cloud](#nexrender-cloud) below shows how to send an existing job to the Cloud API and how the fields map.
 
-We also build [custom rendering infrastructure](https://www.nexrender.com/products/custom?utm_source=nexrender-oss&utm_medium=readme&utm_content=intro) that runs on your own servers, and run one-off [batch renders](https://www.nexrender.com/products/batch?utm_source=nexrender-oss&utm_medium=readme&utm_content=intro).
+We also build [custom rendering infrastructure](https://www.nexrender.com/products/custom?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro) that runs on your own servers, and run one-off [batch renders](https://www.nexrender.com/products/batch?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro).
 
 ### Features
 
@@ -172,7 +172,7 @@ We also build [custom rendering infrastructure](https://www.nexrender.com/produc
 
 ### Alternatives
 
-* [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=alternatives) - the hosted API made by the nexrender team. See [Self-hosted or Nexrender Cloud](#self-hosted-or-nexrender-cloud).
+* [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=alternatives) - the hosted API made by the nexrender team. See [Self-hosted or Nexrender Cloud](#self-hosted-or-nexrender-cloud).
 * Plainly - a hosted rendering product built on nexrender.
 * Dataclay Templater, Bot edition.
 
@@ -459,7 +459,7 @@ Job can have state field (`job.state`) be set to one of those values:
  * `finished` (when worker successfully finished rendering the job)
  * `error` (when worker got an error at any step starting from `started` state)
 
-Self-hosted nexrender has no built-in job dashboard: you read job states from the server API. [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=job-states) has a dashboard with every job's status and job log:
+Self-hosted nexrender has no built-in job dashboard: you read job states from the server API. [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=job-states) has a dashboard with every job's status and job log:
 
 ![Nexrender Cloud Screenshot](https://github.com/user-attachments/assets/4daa7764-7e92-4cab-96a8-7c246c8fbb61)
 
@@ -634,7 +634,7 @@ This way you (if you are using network rendering) can not only deliver assets to
 }
 ```
 
-Before rendering many videos, it helps to check results for misaligned images, missing fonts or other errors. [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=review) shows each finished job with its output, so you can review it in the browser:
+Before rendering many videos, it helps to check results for misaligned images, missing fonts or other errors. [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=review) shows each finished job with its output, so you can review it in the browser:
 
 ![Nexrender Cloud Job Screenshot](https://github.com/user-attachments/assets/42d7345f-230e-40c4-97ae-55605cc81aaa)
 
@@ -1242,9 +1242,9 @@ More info: [@nexrender/api](packages/nexrender-api)
 
 # Nexrender Cloud
 
-[Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section) is a hosted rendering API made by the nexrender team. It runs the After Effects machines for you: there is no server, worker or After Effects install to maintain. Its job format is close to the one in this document. Full documentation: [nexrender.com/docs](https://www.nexrender.com/docs/cloud/introduction?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section).
+[Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section) is a hosted rendering API made by the nexrender team. It runs the After Effects machines for you: there is no server, worker or After Effects install to maintain. Its job format is close to the one in this document. Full documentation: [nexrender.com/docs](https://www.nexrender.com/docs/cloud/introduction?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section).
 
-To try it, [start a free trial](https://www.nexrender.com/get-trial?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section) and create an API key on the [API tokens](https://app.nexrender.com/settings/api-tokens) page of the dashboard. The examples below read it from `NEXRENDER_API_KEY`.
+To try it, [start a free trial](https://www.nexrender.com/get-trial?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section) and create an API key on the [API tokens](https://app.nexrender.com/settings/api-tokens) page of the dashboard. The examples below read it from `NEXRENDER_API_KEY`.
 
 ## Send an existing job to Nexrender Cloud
 
@@ -1286,7 +1286,7 @@ curl https://api.nexrender.com/api/v2/jobs/JOB_ID \
   -H "Authorization: Bearer $NEXRENDER_API_KEY"
 ```
 
-More: [Initiating renders](https://www.nexrender.com/docs/cloud/jobs/initiating_renders?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section), [Tracking renders](https://www.nexrender.com/docs/cloud/jobs/tracking_renders?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section).
+More: [Initiating renders](https://www.nexrender.com/docs/cloud/jobs/initiating_renders?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section), [Tracking renders](https://www.nexrender.com/docs/cloud/jobs/tracking_renders?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section).
 
 ## Upload a template once and render it by ID
 
@@ -1322,7 +1322,7 @@ When `GET https://api.nexrender.com/api/v3/templates/TEMPLATE_ID` returns `"stat
 }
 ```
 
-More: [Quickstart](https://www.nexrender.com/docs/cloud/quickstart?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section).
+More: [Quickstart](https://www.nexrender.com/docs/cloud/quickstart?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section).
 
 ## Use the Nexrender Cloud CLI
 
@@ -1343,7 +1343,7 @@ nexrender job submit --file job.json --dry-run
 nexrender job submit --file job.json --wait --json
 ```
 
-More: [Agentic workflows](https://www.nexrender.com/docs/cloud/agentic-workflows?utm_source=nexrender-oss&utm_medium=readme&utm_content=cloud-section).
+More: [Agentic workflows](https://www.nexrender.com/docs/cloud/agentic-workflows?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=cloud-section).
 
 ## Field mapping
 
@@ -1792,9 +1792,9 @@ Support this project with your organization. Your logo will show up here with a 
 
 Nexrender began as a hobby project with the goal of simplifying video creation through automation. Since 2016, it has evolved into a full-fledged company with lots to offer.
 
-If you don't want to run render machines yourself, use [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_content=help), our hosted rendering API. See [Nexrender Cloud](#nexrender-cloud) for how to move a job there.
+If you don't want to run render machines yourself, use [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=help), our hosted rendering API. See [Nexrender Cloud](#nexrender-cloud) for how to move a job there.
 
-We also build [custom rendering infrastructure](https://www.nexrender.com/products/custom?utm_source=nexrender-oss&utm_medium=readme&utm_content=help) for teams that need it on their own servers or connected to their own systems.
+We also build [custom rendering infrastructure](https://www.nexrender.com/products/custom?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=help) for teams that need it on their own servers or connected to their own systems.
 
 If you prefer a DIY approach, that’s fantastic! Our open-source project was created with that in mind, and we’re thrilled that so many people love and continue to use it. However, if you do have some questions along the way, feel free to reach out at [hello@nexrender.com](mailto:hello@nexrender.com) — we offer consultations to help you out.
 

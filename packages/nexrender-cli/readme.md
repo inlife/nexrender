@@ -2,7 +2,7 @@
 
 `nexrender-cli` renders a single job on the machine it runs on. It needs Adobe After Effects installed on that machine (Windows or macOS), and it never opens the After Effects window: it renders through `aerender`.
 
-> This is not the Nexrender Cloud CLI. The Cloud CLI is named `nexrender` and sends jobs to the hosted [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_content=nexrender-cli) API, so no local After Effects is needed: [nexrender/nexrender-cli](https://github.com/nexrender/nexrender-cli).
+> This is not the Nexrender Cloud CLI. The Cloud CLI is named `nexrender` and sends jobs to the hosted [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=nexrender-cli) API, so no local After Effects is needed: [nexrender/nexrender-cli](https://github.com/nexrender/nexrender-cli).
 
 ## Installation
 

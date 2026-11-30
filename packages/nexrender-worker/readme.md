@@ -10,7 +10,7 @@ Windows, macOS
 Installed licensed/trial version of Adobe After Effects
 
 #### Hosted alternative:
-[Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_content=worker) runs the workers for you: you send jobs to its HTTP API and don't install After Effects. See [how to send a job to Nexrender Cloud](https://github.com/inlife/nexrender#nexrender-cloud).
+[Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=worker) runs the workers for you: you send jobs to its HTTP API and don't install After Effects. See [how to send a job to Nexrender Cloud](https://github.com/inlife/nexrender#nexrender-cloud).
 
 ## Binary
 
