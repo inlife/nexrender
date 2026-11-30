@@ -2,7 +2,7 @@
 
 Upload video to an external storage provider ie. Amazon S3.
 
-On [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=action-upload), the job's `upload` field does the same for any S3-compatible storage (AWS S3, Cloudflare R2, Google Cloud Storage, MinIO): [Upload rendering results](https://www.nexrender.com/docs/cloud/jobs/upload_renders?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=action-upload).
+On [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_content=action-upload), the job's `upload` field does the same for any S3-compatible storage (AWS S3, Cloudflare R2, Google Cloud Storage, MinIO): [Upload rendering results](https://www.nexrender.com/docs/cloud/jobs/upload_renders?utm_source=nexrender-oss&utm_medium=package-readme&utm_content=action-upload).
 
 ## Installation
 

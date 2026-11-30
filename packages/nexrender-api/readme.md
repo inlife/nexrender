@@ -2,7 +2,7 @@
 
 If you want to use nexrender API from browser/nodejs env you can use this module, instead of manually sending HTTP requests.
 
-This client talks to your own [nexrender-server](https://github.com/inlife/nexrender/tree/master/packages/nexrender-server). It does not work with the [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_campaign=oss-to-cloud&utm_content=api) API, which you call over HTTP or with the Cloud CLI: see [how to send a job to Nexrender Cloud](https://github.com/inlife/nexrender#nexrender-cloud).
+This client talks to your own [nexrender-server](https://github.com/inlife/nexrender/tree/master/packages/nexrender-server). It does not work with the [Nexrender Cloud](https://www.nexrender.com/products/cloud?utm_source=nexrender-oss&utm_medium=package-readme&utm_content=api) API, which you call over HTTP or with the Cloud CLI: see [how to send a job to Nexrender Cloud](https://github.com/inlife/nexrender#nexrender-cloud).
 
 ## Installation
 
