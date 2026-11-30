@@ -141,9 +141,9 @@ You can run nexrender on your own machines, or send a similar job to [Nexrender 
 |---|---|---|
 | Price | Free, MIT license | Paid, with a [free trial](https://www.nexrender.com/get-trial?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro-table) |
 | Render machines | Your own Windows or macOS machines with After Effects installed | Run by Nexrender |
-| After Effects versions, fonts, plugins | You install them and keep them in sync on every machine | AE version chosen per job; fonts uploaded once through the API |
+| After Effects versions, fonts, plugins | You install them and keep them in sync on every machine | AE 2025 or 2026, chosen per job; fonts uploaded once through the API; third-party plugins on the Custom plan only |
 | Job queue | `nexrender-server`, which you host and secure | `https://api.nexrender.com/api/v2` |
-| More renders at once | Add and maintain more worker machines | Submit more jobs, or up to 1,000 in one batch request |
+| More renders at once | Add and maintain more worker machines | Your [plan](https://www.nexrender.com/pricing?utm_source=nexrender-oss&utm_medium=readme&utm_campaign=oss-to-cloud&utm_content=intro-table) sets how many jobs render at once; extra jobs wait in the queue. Up to 1,000 jobs per batch request |
 | Monitoring | Job states from the server API; you build the UI | Dashboard, render logs and webhooks |
 | Encoding and delivery | Post-render actions such as `action-encode` and `action-upload` | `settings` and `upload` fields on the job |
 
@@ -1248,7 +1248,7 @@ To try it, [start a free trial](https://www.nexrender.com/get-trial?utm_source=n
 
 ## Send an existing job to Nexrender Cloud
 
-A job whose `template.src` is a public `https://` URL works on Nexrender Cloud with one addition: `template.name`, the file name of the `.aep` (for a `.zip`, the path of the `.aep` inside the archive). Assets keep their fields, and their `src` URLs must also be reachable from the internet.
+A job whose `template.src` is a public `https://` URL works on Nexrender Cloud once you add `template.name`, the file name of the `.aep` (for a `.zip`, the path of the `.aep` inside the archive). Assets keep their fields, and their `src` URLs must also be reachable from the internet. `actions` and output fields such as `template.outputModule` don't carry over: see [Field mapping](#field-mapping).
 
 ```sh
 curl -X POST https://api.nexrender.com/api/v2/jobs \
@@ -1279,7 +1279,7 @@ curl -X POST https://api.nexrender.com/api/v2/jobs \
   }'
 ```
 
-The response has the job `id` and `"status": "queued"`. Nexrender calls `webhook.url` when the job finishes or fails. Without a webhook, poll the job until its status is `finished`, then download the video from `outputUrl`:
+The response has the job `id` and `"status": "queued"`. Nexrender calls `webhook.url` when the job finishes or fails. Without a webhook, poll the job until its status is `finished`, `error` or `manually_cancelled`. When it is `finished`, download the video from `outputUrl`:
 
 ```sh
 curl https://api.nexrender.com/api/v2/jobs/JOB_ID \
