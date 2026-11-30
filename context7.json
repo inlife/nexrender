@@ -24,7 +24,7 @@
     "Actions run in the order they are listed. Put @nexrender/action-encode before any action that uses its output, such as @nexrender/action-upload.",
     "For After Effects 2023, set template.outputModule and template.outputExt, because aerender may not render a composition without a configured output module.",
     "Start nexrender-server with --secret and pass the same secret to workers and API clients. To render several jobs at once, run several nexrender-worker machines.",
-    "Nexrender Cloud is a hosted API from the same team that renders these jobs without your own After Effects machines. Its job format differs in places (template.id, settings, upload, webhook). Docs: https://www.nexrender.com/docs",
-    "nexrender-cli in this repo renders on your own machine. The Nexrender Cloud CLI is a different tool, named nexrender: https://github.com/nexrender/nexrender-cli"
+    "Nexrender Cloud is a hosted API from the same team that runs these jobs on its own machines. Its job format differs in places (template.id, settings, upload, webhook). Docs: https://www.nexrender.com/docs, Context7 /llmstxt/nexrender_llms_txt",
+    "nexrender-cli in this repo renders on your own machine. The Nexrender Cloud CLI is a different tool, named nexrender: https://github.com/nexrender/nexrender-cli, Context7 /nexrender/nexrender-cli"
   ]
 }
