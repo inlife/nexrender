@@ -180,6 +180,8 @@ const createWorker = () => {
         }
 
         do {
+            // the previous job is done, an interruption while waiting must not requeue it
+            currentJob = null;
             currentJob = await nextJob(client, settings);
 
             // if the worker has been deactivated, exit this loop
