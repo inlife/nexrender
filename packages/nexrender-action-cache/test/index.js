@@ -2,6 +2,7 @@ const path = require('path')
 const fs = require('fs/promises')
 const {existsSync} = require('fs')
 const assert = require('assert').strict
+const {fileURLToPath} = require('url')
 const cacheAction = require('../index.js')
 
 describe('action/cache', function() {
@@ -126,6 +127,24 @@ describe('action/cache', function() {
             // Only template should be cached
             assert(existsSync(path.join(cacheDirectory, 'test.aep')))
             assert(!existsSync(path.join(cacheDirectory, 'image.jpg')))
+        })
+
+        it('should reuse a cached file with an encoded name', async () => {
+            const src = 'http://example.com/My%20template%20100%25.aep'
+            const dest = path.join(workpath, 'random-My template 100%.aep')
+            await fs.writeFile(dest, 'Template')
+
+            await cacheAction(
+                { workpath, template: { src, dest }, assets: [] },
+                mockSettings, { cacheDirectory }, 'postdownload'
+            )
+
+            const nextJob = { workpath, template: { src }, assets: [] }
+            await cacheAction(nextJob, mockSettings, { cacheDirectory }, 'predownload')
+
+            const cached = fileURLToPath(nextJob.template.src)
+            assert.equal(cached, path.join(cacheDirectory, 'My template 100%.aep'))
+            assert.equal(await fs.readFile(cached, 'utf8'), 'Template')
         })
 
         it('should skip caching for local file protocol sources', async () => {

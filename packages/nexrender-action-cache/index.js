@@ -1,13 +1,22 @@
 const fs = require('fs');
 const path = require('path');
 
+/* decode the name the same way the download task does, "my%20template.aep" => "my template.aep" */
+const getCacheFileName = (src) => {
+    try {
+        return path.basename(decodeURI(src));
+    } catch (e) {
+        return path.basename(src);
+    }
+}
+
 async function findValidateCache(asset, settings, cacheDirectory, ttl, useOriginal) {
     if (asset.src.startsWith('file://')) {
         settings.logger.log(`> Skipping cache for ${asset.src}; local file protocol is being used`);
         return;
     }
 
-    const fileName = path.basename(asset.src);
+    const fileName = getCacheFileName(asset.src);
     const maybeCachedFileLocation = path.join(cacheDirectory, fileName);
 
     if (!fs.existsSync(maybeCachedFileLocation)) {
@@ -27,7 +36,8 @@ async function findValidateCache(asset, settings, cacheDirectory, ttl, useOrigin
 
     settings.logger.log(`> Cached file found at ${maybeCachedFileLocation}`);
     settings.logger.log(`> Old source: ${asset.src}`);
-    asset.src = `file://${maybeCachedFileLocation}`;
+    /* file urls get decoded on download, so a percent sign in the path has to be escaped */
+    asset.src = `file://${maybeCachedFileLocation.replace(/%/g, '%25')}`;
     if (useOriginal) asset.useOriginal = true;
     settings.logger.log(`> New source: ${asset.src}`);
 }
@@ -60,7 +70,7 @@ async function saveCache(asset, settings, workpath, cacheDirectory) {
         fs.mkdirSync(cacheDirectory);
     }
 
-    const fileName = path.basename(asset.src);
+    const fileName = getCacheFileName(asset.src);
     const from = asset.dest ? asset.dest: path.join(workpath, fileName);
     const to = path.join(cacheDirectory, fileName);
     settings.logger.log(`> Copying from ${from} to ${to}`);
