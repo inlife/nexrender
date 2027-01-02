@@ -102,7 +102,7 @@
     - [Linux Mapping](#linux-mapping)
     - [Windows Pathing](#windows-pathing)
     - [Binary](#wsl-binary)
-    - [Workpath](#wsl-worthpath)
+    - [Workpath](#wsl-workpath)
     - [Memory](#wsl-memory)
   - [Analytics](#analytics)
   - [Problems](#problems)
@@ -899,7 +899,7 @@ This is the default value for parameters used on any given JSX script that are n
 
 #### Functions
 
-Functions are useful if you need some dynamic calculation of specific values. You can use them in conjuction with other dynamic parameters as well. Currently we support [Self-invoking Functions](#self-invoking-functions-example), [Named Functions](#named-functions-example) and [Anonymous Functions](#anonymous-functions-example). After Effects ExtendedScript **does not support arrow functions** at the moment (cc 2020).
+Functions are useful if you need some dynamic calculation of specific values. You can use them in conjuction with other dynamic parameters as well. Currently we support [Self-invoking Functions](#self-invoking-functions-example), [Named Functions](#named-functions) and [Anonymous Functions](#anonymous-functions). After Effects ExtendedScript **does not support arrow functions** at the moment (cc 2020).
 
 ##### Warnings
 * You must **only use one function per parameter**; If there's more than one function defined in the parameter `value` the job will crash due to limitations in function detection and parsing.
